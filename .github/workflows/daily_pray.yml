@@ -1,0 +1,29 @@
+name: Bot Doa Per Nama
+
+on:
+  schedule:
+    # Berjalan setiap hari pukul 08:00 WITA (00:00 UTC)
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Memungkinkan dijalankan manual kapan saja
+
+jobs:
+  pray:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # Agar satu nama gagal tidak menghentikan yang lain
+      matrix:
+        nama: [
+          "Papalennareng", "Makbanuna", "Pattiwi", "Pahalla", 
+          "Ayahanda Mahmud Nur", "Ibunda Salmah", "Passonna", "Pattija", 
+          "Panggeda", "Om Ali", "Pahayat", "Pallang", 
+          "Pasitti", "Panasir", "Pabbeda", "Panimma", "Kak Zas"
+        ]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Compile Bot (Sekali Saja per Runner)
+        run: gcc main.c -o bot_zikir
+
+      - name: Jalankan Doa untuk ${{ matrix.nama }}
+        run: ./bot_zikir "${{ matrix.nama }}"
