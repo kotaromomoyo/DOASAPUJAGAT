@@ -1,16 +1,20 @@
-name: Bot Doa Per Nama
+name: Bot Doa 5 Sesi Harian
 
 on:
   schedule:
-    # Berjalan setiap hari pukul 08:00 WITA (00:00 UTC)
-    - cron: '0 0 * * *'
-  workflow_dispatch: # Memungkinkan dijalankan manual kapan saja
+    # Menggunakan waktu UTC (WITA -8)
+    - cron: '30 21 * * *' # 05:30 WITA (Ba'da Subuh)
+    - cron: '45 4 * * *'  # 12:45 WITA (Ba'da Dzuhur)
+    - cron: '15 8 * * *'  # 16:15 WITA (Ba'da Ashar)
+    - cron: '30 10 * * *' # 18:30 WITA (Ba'da Maghrib)
+    - cron: '15 12 * * *' # 20:15 WITA (Ba'da Isya)
+  workflow_dispatch:
 
 jobs:
   pray:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false # Agar satu nama gagal tidak menghentikan yang lain
+      fail-fast: false
       matrix:
         nama: [
           "Papalennareng", "Makbanuna", "Pattiwi", "Pahalla", 
@@ -22,7 +26,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Compile Bot (Sekali Saja per Runner)
+      - name: Compile Bot
         run: gcc main.c -o bot_zikir
 
       - name: Jalankan Doa untuk ${{ matrix.nama }}
