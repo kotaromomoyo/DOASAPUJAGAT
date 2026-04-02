@@ -1,13 +1,12 @@
-name: Bot Doa 5 Sesi Harian
+name: Bot Doa Allahu Yarham Makassar
 
 on:
   schedule:
-    # Menggunakan waktu UTC (WITA -8)
     - cron: '30 21 * * *' # 05:30 WITA (Ba'da Subuh)
-    - cron: '45 4 * * *'  # 12:45 WITA (Ba'da Dzuhur)
-    - cron: '15 8 * * *'  # 16:15 WITA (Ba'da Ashar)
+    - cron: '30 4 * * *'  # 12:30 WITA (Ba'da Dzuhur)
+    - cron: '00 8 * * *'  # 16:00 WITA (Ba'da Ashar)
     - cron: '30 10 * * *' # 18:30 WITA (Ba'da Maghrib)
-    - cron: '15 12 * * *' # 20:15 WITA (Ba'da Isya)
+    - cron: '30 11 * * *' # 19:30 WITA (Ba'da Isya)
   workflow_dispatch:
 
 jobs:
@@ -16,12 +15,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nama: [
-          "Papalennareng", "Makbanuna", "Pattiwi", "Pahalla", 
-          "Ayahanda Mahmud Nur", "Ibunda Salmah", "Passonna", "Pattija", 
-          "Panggeda", "Om Ali", "Pahayat", "Pallang", 
-          "Pasitti", "Panasir", "Pabbeda", "Panimma", "Kak Zas"
+        penerima: [
+          "Wak Moncong, Muhammad Nur/Indo: Halla, Nasir, Muhammading, Subaedah, Nikmah, Sitti Sairah, Hatijah",
+          "Dg. Palennareng/Mak Banuna, Nurhaedah/Muhammad Ali Lihu, Muhammad Hayat, Muhammad Ramlan, Pa Sonna",
+          "Mahmud Nur/Siti Salmah, Sakariah Zasilia, Muhammad Ikram"
         ]
+
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -29,5 +28,5 @@ jobs:
       - name: Compile Bot
         run: gcc main.c -o bot_zikir
 
-      - name: Jalankan Doa untuk ${{ matrix.nama }}
-        run: ./bot_zikir "${{ matrix.nama }}"
+      - name: Jalankan Doa
+        run: ./bot_zikir "${{ matrix.penerima }}"
