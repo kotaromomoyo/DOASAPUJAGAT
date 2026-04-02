@@ -2,57 +2,40 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-void pembacaan_tartil(const char *nama) {
-    printf("==================================================\n");
-    printf("MEMULAI PEMBACAAN TARTIL UNTUK: %s\n", nama);
-    printf("--------------------------------------------------\n");
-    
-    // ZIKIR (Jeda 5 detik)
-    printf("[DZIKIR]: Subhanallah, Walhamdulillah, Wala ilaha illallah, Wallahu Akbar...\n");
-    fflush(stdout); 
-    sleep(5); 
-
-    // SURAH AL-IKHLAS 3X (Tartil per ayat)
-    for(int i = 1; i <= 3; i++) {
-        printf("[AL-IKHLAS ke-%d]:\n", i);
-        printf("   Bismillahir rahmanir rahim... "); fflush(stdout); sleep(3);
-        printf("Qul huwallahu ahad... "); fflush(stdout); sleep(3);
-        printf("Allahus-samad... "); fflush(stdout); sleep(3);
-        printf("Lam yalid walam yulad... "); fflush(stdout); sleep(3);
-        printf("Walam yakul lahu kufuwan ahad.\n"); 
-        fflush(stdout);
-        sleep(4);
-    }
-    
-    // DOA SAPUJAGAT (Jeda 7 detik)
-    printf("[DOA SAPUJAGAT]: Rabbana atina-hum fid-dunya hasanah, wa fil-akhirati hasanah, waqina-hum 'adzaban-nar.\n");
-    fflush(stdout);
-    sleep(7);
-
-    printf("--------------------------------------------------\n");
-    printf("Selesai Pembacaan Tartil untuk %s.\n", nama);
-    printf("==================================================\n\n");
-}
-
 int main(int argc, char *argv[]) {
     if (argc < 2) return 1;
-    char *nama = argv[1];
+    char *penerima = argv[1];
 
-    pembacaan_tartil(nama);
+    // Jeda simulasi proses doa khusyuk (20 detik)
+    sleep(20); 
 
-    // FORMAT PESAN NTFY (Tanpa kata "Ibadah")
-    char cmd[2048];
-    char pesan[1024];
+    char pesan[5000];
     sprintf(pesan, 
         "ALHAMDULILLAH\n"
         "--------------------------------\n"
-        "PENERIMA: %s\n"
+        "ALLAHU YARHAM:\n%s\n"
         "--------------------------------\n"
-        "Pembacaan secara tartil telah dilakukan.\n"
-        "Zikir, 3x Al-Ikhlas, & Doa Sapujagat.\n"
-        "Sesi ini selesai (Ba'da Shalat).", nama);
+        "1. DOA MAGHFIRAH:\n"
+        "اَللّٰهُمَّ اغْفِرْ لَهُمْ وَارْحَمْهُمْ وَعَافِهِمْ وَاعْفُ عَنْهُمْ\n"
+        "(Allahummaghfir la-hum...)\n"
+        "Artinya: Ya Allah, ampunilah, sayangilah, sejahterakanlah, dan maafkanlah mereka.\n\n"
+        "لَا إِلٰهَ إِلَّا اللّٰهُ (La ilaha illallah)\n"
+        "Artinya: Tiada Tuhan selain Allah.\n\n"
+        "2. HADIAH AL-IKHLAS (3x):\n"
+        "قُل| هُوَ اللّٰهُ أَحَدٌ (Qul huwallahu ahad)\n"
+        "اَللّٰهُ الصَّمَدُ (Allahus-samad)\n"
+        "لَمْ يَلِد| وَلَمْ يُولَد| (Lam yalid walam yulad)\n"
+        "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ (Walam yakul lahu kufuwan ahad)\n"
+        "Artinya: Allah Maha Esa, tempat meminta, tidak beranak/diperanakkan, & tiada yang setara dengan-Nya.\n\n"
+        "3. DOA AL-JAMI' (KESELAMATAN):\n"
+        "رَبَّنَا آتِنَهُمْ فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَاهُمْ عَذَابَ النَّارِ\n"
+        "Artinya: Berikanlah kebaikan di dunia dan akhirat, serta jagalah mereka dari azab neraka.\n"
+        "--------------------------------", penerima);
 
-    sprintf(cmd, "curl -H \"Title: LAPORAN DOA HARIAN\" -H \"Priority: high\" -H \"Tags: prayer_beads\" -d \"%s\" ntfy.sh/KELUARGABESARMAHMUDNUR", pesan);
+    char cmd[6000];
+    // Title telah diganti menjadi MUNAJAT UNTUK KELUARGA
+    sprintf(cmd, "curl -H \"Title: MUNAJAT UNTUK KELUARGA\" -H \"Priority: low\" -H \"Tags: prayer_beads\" --data-binary \"$(echo -e '%s')\" ntfy.sh/KELUARGABESARMAHMUDNUR", pesan);
+    
     system(cmd);
 
     return 0;
